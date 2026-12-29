@@ -9,7 +9,15 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+
 @Service
+@ConditionalOnProperty(
+        prefix = "smartcart.kafka",
+        name = "enabled",
+        havingValue = "true",
+        matchIfMissing = true
+)
 public class OutboxDispatcherService {
 
     private static final Logger log =

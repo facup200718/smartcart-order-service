@@ -1,9 +1,11 @@
 
-package com.smartcart.order_service.service;
+package com.smartcart.order_service.integration;
 
 import com.smartcart.order_service.dto.response.ClaimedOutboxEvent;
 import com.smartcart.order_service.entity.OutboxEvent;
 import com.smartcart.order_service.repository.OutboxEventRepository;
+import com.smartcart.order_service.service.OutboxClaimCompletionService;
+import com.smartcart.order_service.service.OutboxClaimService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,8 +31,10 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest
 @Testcontainers
+@SpringBootTest(properties = {
+        "smartcart.kafka.enabled=false"
+})
 class OutboxClaimIntegrationTest {
 
     @Container
